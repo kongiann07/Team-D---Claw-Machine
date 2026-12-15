@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team D: The Claw Machine</title>
+<meta name="claude:search" content="A project website for a student team's Rube Goldberg Machine stage built as a pink arcade claw machine. Visitors move between pages covering the machine, the design process, the electronics and code, the expo results and the team. Bright pink theme with photos, flowcharts and AutoCAD drawings, like an engineering project portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1219);--soft:light-dark(#fdeaf2,#2c1a24);--ink:light-dark(#2b1f29,#f7e9f0);--mut:light-dark(#76657a,#c4adbb);--pink:#e8508a;--deep:light-dark(#b52e66,#ff8fbb);--line:light-dark(#f1d9e4,#3d2632);--mint:light-dark(#d8f5e4,#1b3327);--card:light-dark(#fff,#24161e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Nunito Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,nav a,.btn,.kick{font-family:'Fredoka',system-ui,sans-serif;font-weight:600}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.05;margin:0}h2{font-size:28px;line-height:1.15;margin:44px 0 12px;color:var(--deep)}h3{font-size:19px;margin:20px 0 4px}
+p{margin:0 0 12px}a{color:var(--deep)}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:80px}
+img{max-width:100%;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{color:var(--deep);font-size:21px;text-decoration:none;margin-right:auto;display:flex;gap:9px;align-items:center}
+.brand i{width:26px;height:26px;border-radius:7px;background:var(--pink);display:inline-grid;place-items:center}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--mut);padding:9px 12px;border-radius:20px;font-size:15px;font-weight:500}
+nav a:hover{color:var(--deep)}nav a[aria-current]{background:var(--pink);color:#fff}
+nav a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+@media(max-width:760px){header .wrap{padding-block:8px}nav{width:100%}}
+</style>
+<header><div class="wrap">
+  <a class="brand" href="#home"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M8 1v5M4 9l4-3 4 3M4 9v3M12 9v3"/></svg></i>Team D: The Claw Machine</a>
+  <nav id="nav">
+    <a href="#home">Home</a><a href="#machine">The Machine</a><a href="#process">Design Process</a><a href="#technical">Technical</a><a href="#expo">Expo &amp; Reflection</a><a href="#team">Team</a>
+  </nav>
+</div></header>
+
+<style>
+.view{display:none;padding-bottom:60px}.view.on{display:block}
+.hero{position:relative;min-height:min(78vh,620px);display:flex;align-items:flex-end;background:#3a1430 url(img/01.jpg) center 35%/cover;color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,8,30,.05) 30%,rgba(40,8,30,.82))}
+.hero .wrap{position:relative;width:100%;padding-block:48px}
+.hero p{font-size:18px;max-width:640px;opacity:.95}
+.kick{display:inline-block;background:var(--pink);color:#fff;border-radius:20px;padding:4px 14px;font-size:14px;margin-bottom:14px;font-weight:500}
+.band{background:var(--pink);color:#fff}.band .wrap{padding-block:42px 36px}.band p{opacity:.92;font-size:18px;margin:8px 0 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px 40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.card{background:var(--soft);border-radius:14px;padding:18px}.card b{display:block;font-family:Fredoka,system-ui,sans-serif;font-weight:600;color:var(--deep);font-size:18px;margin-bottom:4px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;counter-reset:s}
+.step{border-top:4px solid var(--pink);padding-top:12px}
+.step::before{counter-increment:s;content:"Step " counter(s);font-family:Fredoka,system-ui,sans-serif;font-weight:600;color:var(--pink);font-size:15px;display:block}
+.step b{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:19px;display:block;margin-bottom:2px}
+figure{margin:18px 0}figure img{width:100%;border-radius:12px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.ph{border:2.5px dashed var(--pink);border-radius:14px;background:repeating-linear-gradient(45deg,transparent 0 12px,var(--soft) 12px 24px);display:grid;place-items:center;text-align:center;padding:20px;color:var(--deep);font-family:Fredoka,system-ui,sans-serif;font-weight:600;min-height:200px}
+.ph small{display:block;font-family:'Nunito Sans';font-weight:400;color:var(--mut);font-size:14px}
+.ph.vid::before{content:"";width:56px;height:56px;border-radius:50%;background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l9 6-9 6z' fill='white'/%3E%3C/svg%3E") center/26px no-repeat;margin:0 auto 10px}
+.media{text-decoration:none;background:var(--soft);border-style:solid;transition:transform .15s}.media:hover{transform:translateY(-2px);background:var(--line)}.media:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.ph.pic::before{content:"";width:56px;height:56px;border-radius:14px;background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Ccircle cx='9' cy='10' r='2'/%3E%3Cpath d='M21 17l-5-5-8 7'/%3E%3C/svg%3E") center/28px no-repeat;margin:0 auto 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;align-items:start}
+.grid figure{margin:0}.grid img{aspect-ratio:4/3;object-fit:cover}.grid img[src*="closeup"],.grid img[src*="setup"]{aspect-ratio:3/4}
+.cad img{aspect-ratio:auto;object-fit:contain}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--soft);color:var(--deep);border-radius:20px;padding:5px 13px;font-size:15px;font-weight:600}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px;margin-top:8px}
+.stat div{border-left:4px solid var(--pink);padding:4px 0 4px 14px}.stat b{font-family:Fredoka,system-ui,sans-serif;font-size:30px;font-weight:600;display:block;line-height:1.1}.stat span{color:var(--mut);font-size:15px}
+ul,ol{padding-left:22px;margin:4px 0 14px}li{margin-bottom:5px}
+.lead{font-size:19px;max-width:820px}
+</style>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero"><div class="wrap">
+    <span class="kick">Rube Goldberg Machine · Playroom theme</span>
+    <h1>The Claw Machine</h1>
+    <p>Team D's stage of our class Rube Goldberg Machine: a pink, toy-filled arcade claw machine that catches one ball and sends out another.</p>
+    <p style="font-size:15px;opacity:.85;margin:0">Cornerstone of Engineering · Northeastern University · Fall 2026<br>Ayaan Siddiqui · Moon To · Marianna Quintero Zuniga · Konstantinos Giannoulis</p>
+  </div></div>
+  <div class="wrap">
+    <div class="two">
+      <div><h2>What is a Rube Goldberg Machine?</h2>
+      <p>A deliberately over-complicated contraption that performs a simple task through a long chain reaction, where each step triggers the next. The name comes from cartoonist Rube Goldberg, who drew these absurd inventions.</p></div>
+      <div><h2>The project</h2>
+      <p>For our Cornerstone of Engineering final project, the whole class built one giant Rube Goldberg Machine with a <b>Playroom</b> theme. Each team built one stage with one step per team member, so our team of four needed four steps.</p>
+      <p>Team D sits between <b>Team C</b> and <b>Team E</b>. When Team C's ball rolls into our stage, it sets off four steps that end with a new ball rolling into Team E's section.</p></div>
+    </div>
+    <h2>Our goals</h2>
+    <div class="cards">
+      <div class="card"><b>Four connected steps</b>One step per team member, each one reliably triggering the next.</div>
+      <div class="card"><b>Smooth hand-offs</b>Catch Team C's ball every time and deliver a ball cleanly into Team E's stage.</div>
+      <div class="card"><b>Electronics that matter</b>A sensor and servos as a real link in the chain, not decoration.</div>
+      <div class="card"><b>On theme</b>A machine that belongs in a playroom, built from toys and playroom materials.</div>
+    </div>
+    <h2>Our stage at a glance</h2>
+    <div class="steps">
+      <div class="step"><b>Tilt mechanism</b>An ultrasonic sensor detects Team C's ball, and two servos tilt a platform to release our second ball.</div>
+      <div class="step"><b>Pulley</b>The released ball drops into a cup, and its weight pulls a cord over a laser-cut pulley.</div>
+      <div class="step"><b>Card release + spiral</b>The cord slides a playing card off the crane box, dropping a third ball down a spiral inside.</div>
+      <div class="step"><b>Card ramp</b>The ball zig-zags down a ramp made of playing cards and into Team E's stage.</div>
+    </div>
+    <h2>Watch it run</h2>
+    <figure style="margin:0"><video src="vid/stage-run.mp4" poster="vid/stage-run.jpg" controls playsinline preload="metadata" style="width:100%;border-radius:14px;background:#000;display:block"></video><figcaption>Our stage running start to finish: the tilt mechanism releases the ball, the pulley cup drops, and the ball rolls through the crane box and card ramp.</figcaption></figure>
+  </div>
+</section>
+
+<!-- MACHINE -->
+<section class="view" id="v-machine">
+  <div class="band"><div class="wrap"><h1>The Machine</h1><p>How our stage turns one ball from Team C into a new ball for Team E.</p></div></div>
+  <div class="wrap">
+    <figure><img src="img/10.jpg" alt="Hand-drawn flowchart of the four steps of Team D's stage"><figcaption>Final design overview flowchart.</figcaption></figure>
+    <p class="lead">Our section receives one ball from Team C and passes a different ball on to Team E through a chain of four mechanisms. Three balls in total are used inside our stage.</p>
+    <div class="two">
+      <div>
+        <h3>Step 1: Tilt mechanism (electronic)</h3>
+        <p>Team C's ball rolls into the top of a 22.75-inch tower. An HC-SR04 ultrasonic sensor, controlled by a Raspberry Pi Pico, measures the distance to whatever is in front of it. When the ball comes within 14 cm, two MG995 servo motors tilt a platform and release a second ball that has been waiting on it. The servos face each other, so they are programmed to turn in mirrored directions.</p>
+        <h3>Step 2: Pulley</h3>
+        <p>The released ball drops into a cup hanging from one end of a cord, and its weight pulls the cup down. The cord runs over a large pulley wheel we designed in SolidWorks and laser-cut at FYELIC. Its other end is tied to a playing card resting on top of the crane box. This step adds a mechanism from the <i>507 Mechanical Movements</i> list.</p>
+      </div>
+      <div>
+        <h3>Step 3: Card release and crane box spiral</h3>
+        <p>As the cup falls, the cord slides the card off the top of the crane box. A third ball resting on the card drops through a slot into the box. Inside the 14 × 12 × 20-inch crane box, the ball travels down a spiral ramp made of playing cards, which wraps around a pea-pod toy that holds it in place. The box is painted pink and filled with stuffed animals, like a real arcade claw machine.</p>
+        <h3>Step 4: Card ramp</h3>
+        <p>The ball leaves the bottom of the crane box onto a zig-zag ramp built from playing cards, which carries it out of our stage and into Team E's section.</p>
+      </div>
+    </div>
+    <h2>Final dimensions</h2>
+    <div class="stat">
+      <div><b>22.75 in</b><span>Tilt tower (5 × 5 in base)</span></div>
+      <div><b>14 × 12 × 20 in</b><span>Crane box</span></div>
+      <div><b>9.15 in</b><span>Pulley gap between tower and box</span></div>
+    </div>
+    <h2>Materials</h2>
+    <div class="chips"><span class="chip">Cardboard &amp; laser-cut panels</span><span class="chip">Playing cards</span><span class="chip">Stuffed animals &amp; toys</span><span class="chip">Play-Doh &amp; stickers</span><span class="chip">String &amp; a cup</span><span class="chip">Raspberry Pi Pico</span><span class="chip">HC-SR04 ultrasonic sensor</span><span class="chip">2 × MG995 servos</span><span class="chip">Power module</span><span class="chip">Balls</span></div>
+    <h2>Up close</h2>
+    <div class="grid">
+      <figure><img src="img/01.jpg" alt="Finished Team D stage at the Expo"><figcaption>The finished stage.</figcaption></figure>
+      <figure><img src="img/tilt-closeup.jpg" alt="Tilt tower with two servos on top, beside the laser-cut pulley wheel and cup"><figcaption>Tilt tower with its two servos on top, next to the pulley wheel and cup.</figcaption></figure>
+      <figure><img src="img/pulley-setup.jpg" alt="Team member setting up the pulley cup beside the tilt tower and crane box"><figcaption>Setting up the pulley: the cup hangs from the cord over the laser-cut wheel.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<style>
+.phase{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;padding:34px 0;border-top:1px solid var(--line)}
+.phase .tag{font-family:Fredoka,system-ui,sans-serif;font-weight:600;color:var(--pink);font-size:15px}.phase .tag b{display:block;color:var(--ink);font-size:24px;line-height:1.1}
+.phase h2{margin-top:0}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:10px 0 14px}
+.verdict div{border-radius:12px;padding:14px 16px;background:var(--soft)}.verdict .good{background:var(--mint)}
+.verdict h3{margin:0 0 4px}
+.timeline{display:flex;gap:6px;margin:26px 0 0;flex-wrap:wrap}.timeline a{flex:1 1 140px;text-decoration:none;background:var(--soft);border-radius:10px;padding:10px 14px;color:var(--ink);font-size:14px}.timeline b{font-family:Fredoka,system-ui,sans-serif;font-weight:600;color:var(--deep);display:block;font-size:17px}
+@media(max-width:700px){.phase{grid-template-columns:1fr;gap:6px}}
+</style>
+<section class="view" id="v-process">
+  <div class="band"><div class="wrap"><h1>Design Process</h1><p>From a working-claw idea to a four-step machine that ran clean at the Expo.</p></div></div>
+  <div class="wrap">
+    <p class="lead" style="margin-top:30px">We followed the engineering design process: brainstorming and proposing ideas, then three build-and-test rounds, <b>Develop</b>, <b>Deliver</b> and <b>Demonstrate</b>. Each round ended with a demo and a report, and every round our design changed based on what testing showed us.</p>
+    <div class="timeline">
+      <a href="#process" data-jump="p1"><b>Brainstorm</b>Proposal &amp; sketches</a>
+      <a href="#process" data-jump="p2"><b>Develop</b>First prototype · Nov 6</a>
+      <a href="#process" data-jump="p3"><b>Deliver</b>Dry run · Nov 20</a>
+      <a href="#process" data-jump="p4"><b>Demonstrate</b>Expo · Dec 6</a>
+    </div>
+
+    <div class="phase" id="p1"><div class="tag">Phase 1<b>Brainstorm &amp; proposal</b></div><div>
+      <div class="grid">
+        <figure><img src="img/02.jpg" alt="Sketches of a claw machine"><figcaption>First claw machine sketches.</figcaption></figure>
+        <figure><img src="img/03.jpg" alt="Sketch of elevator, spiral and seesaw"><figcaption>Elevator, spiral and seesaw concept.</figcaption></figure>
+        <figure><img src="img/05.jpg" alt="Whiteboard brainstorm"><figcaption>Whiteboard brainstorm.</figcaption></figure>
+        <figure><img src="img/06.jpg" alt="Proposal flowchart" style="object-position:top"><figcaption>Proposal flowchart.</figcaption></figure>
+      </div>
+      <h3>Inspiration</h3>
+      <p>With four team members we needed four steps, and the class theme was Playroom. The first thing that came to mind was the arcade claw machine: a toy everyone recognizes that is already a little machine in itself.</p>
+      <h3>Our first idea</h3>
+      <p>We planned a working claw machine. A ball would ride up an elevator, roll down a ramp and hit a ruler seesaw connected by string to a claw. The claw would open and drop a stuffed animal into the prize chute, where a touch sensor would turn on LEDs like the "winner" lights on a real machine.</p>
+      <h3>What changed</h3>
+      <p>A working claw would have been hard to build and even harder to make reliable, and we didn't have time to do both. We kept the <b>look</b> of a claw machine and replaced the claw with mechanisms that would work consistently.</p>
+    </div></div>
+
+    <div class="phase" id="p2"><div class="tag">Phase 2<b>Develop: first prototype</b></div><div>
+      <p>Our second concept kept the crane machine shape but moved a ball through it with an elevator, a spiral ramp and a zig-zag ramp. Ayaan built the first electronic piece: an ultrasonic sensor and two micro-servos that tilt a platform when something comes within 10 cm.</p>
+      <div class="verdict">
+        <div><h3>What didn't work</h3><ul><li><b>Size:</b> planned 20 × 18 × 25 in, built nearly 23 × 20 × 25 in, too big to test on the table.</li><li><b>Elevator</b> too short for the crane box, so the ball couldn't reach its start.</li><li><b>Spiral ramp</b> couldn't carry the ball consistently, if at all.</li><li><b>Look:</b> too boxy to read as a claw machine.</li></ul></div>
+        <div class="good"><h3>What worked</h3><ul><li>The sensor-triggered tilt platform responded reliably from the start.</li><li>Because the servos face each other, one had to turn the opposite way. Mirroring its positions in code solved it.</li></ul></div>
+      </div>
+      <p><b>Fixes.</b> We resized the box to 18 × 12 × 25 in, raised the elevator to 30 in, and made rebuilding the spiral our top priority.</p>
+      <div class="grid cad">
+                <figure style="grid-column:1/-1"><img src="img/12.jpg" alt="AutoCAD layout of Functional Prototype 1"><figcaption>AutoCAD layout of Functional Prototype 1 (1:4 scale, 11/6/26).</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="phase" id="p3"><div class="tag">Phase 3<b>Deliver: dry run</b></div><div>
+      <div class="two" style="gap:20px">
+        <div class="grid" style="grid-template-columns:1fr 1fr">
+          <figure><img src="img/07.jpg" alt="Dry run stage with card spiral" style="aspect-ratio:3/5"><figcaption>Dry Run stage with the card spiral.</figcaption></figure>
+          <figure><img src="img/08.jpg" alt="Dry run flowchart" style="aspect-ratio:3/5;object-fit:contain"><figcaption>Dry Run flowchart.</figcaption></figure>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Changes since Develop</h3>
+          <ul>
+            <li>Crane box shrunk again, to <b>14 × 12 × 20 in</b>.</li>
+            <li>Elevator cut from 30 in to <b>22.75 in</b> so its panels fit the FYELIC laser cutter.</li>
+            <li>The failed spiral was replaced with a <b>playing-card spiral</b> wrapped around a toy. It worked, and it fit the theme better.</li>
+            <li>Exit ramp shortened to fit the new size and line up with Team E.</li>
+            <li>Upgraded to stronger MG995 servos and widened the trigger distance to 14 cm.</li>
+          </ul>
+          <h3>A requirement we'd missed</h3>
+          <p>At the Dry Run we had only three steps, but our team of four needed four. We planned a pulley as our fourth step.</p>
+          <h3>Planned, but changed</h3>
+          <p>Our plan used a second ultrasonic sensor to detect the pulley cup, and LED "winner" lights at the prize chute. We only had one ultrasonic sensor, so we redesigned the pulley to be fully mechanical. We ultimately didn't follow through on the LED lights.</p>
+        </div>
+      </div>
+      <figure><img src="img/13.jpg" alt="Dimensioned AutoCAD layout of the dry run stage"><figcaption>Dimensioned AutoCAD layout of the Dry Run stage (1:3 scale, 11/23/26).</figcaption></figure>
+    </div></div>
+
+    <div class="phase" id="p4"><div class="tag">Phase 4<b>Demonstrate: final build</b></div><div>
+      <div class="two" style="gap:20px">
+        <div>
+          <ul>
+            <li><b>Added the pulley</b> as our fourth step. The wheel was modeled in SolidWorks, exported to AutoCAD and laser-cut at FYELIC.</li>
+            <li><b>Card release.</b> The pulley cord slides a playing card off the top of the crane box, dropping the third ball inside. Getting the card to drop the ball cleanly took several rounds of trial and error.</li>
+            <li><b>Decoration.</b> The crane box was painted pink and decorated with stickers, Play-Doh and toys to finish the unicorn claw-machine look.</li>
+          </ul>
+          <h3>What made our stage unique</h3>
+          <ul>
+            <li><b>Playroom materials doing real work:</b> playing cards make both ramps and the release trigger, and a toy holds up the spiral.</li>
+            <li><b>Electronics as a real link:</b> the sensor and servos replace a gravity drop, so the hand-off from Team C depends on our code.</li>
+            <li><b>Three balls, one chain:</b> each step starts a new ball instead of pushing one ball the whole way.</li>
+          </ul>
+        </div>
+        <figure style="margin:0"><img src="img/painted-box.jpg" alt="Side of the crane box painted with a pink sky, rainbow and cartoon character" style="border-radius:12px;border:1px solid var(--line)"><figcaption>The painted crane box: pink sky, rainbow and hills.</figcaption></figure>
+      </div>
+      <figure><img src="img/14.jpg" alt="Final AutoCAD layout"><figcaption>Final AutoCAD layout (1:4 scale, 12/06/26).</figcaption></figure>
+    </div></div>
+  </div>
+</section>
+
+<!-- TECHNICAL -->
+<style>
+.code{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--card)}
+.code summary{cursor:pointer;padding:14px 18px;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+.code pre{margin:0;padding:16px 18px;background:#1f1420;color:#f6e6ef;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;border-radius:0 0 12px 12px}
+.code .c{color:#c59ab4}
+button{font:600 14px Fredoka,sans-serif;background:var(--pink);color:#fff;border:0;border-radius:20px;padding:8px 16px;cursor:pointer;min-height:40px}
+.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:34px;align-items:start}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-technical">
+  <div class="band"><div class="wrap"><h1>Technical</h1><p>Electronics, code and AutoCAD drawings.</p></div></div>
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Electronics overview</h2>
+        <p>The electronic part of our stage controls the tilt mechanism that catches Team C's ball.</p>
+        <ul>
+          <li><b>Microcontroller:</b> Raspberry Pi Pico, programmed in MicroPython</li>
+          <li><b>Sensor:</b> HC-SR04 ultrasonic distance sensor (trigger on pin 14, echo on pin 15)</li>
+          <li><b>Actuators:</b> 2 × MG995 servo motors (pins 2 and 3), running at 50 Hz</li>
+          <li><b>Power:</b> external power module for the servos</li>
+        </ul>
+        <h2>How the code works</h2>
+        <p><b>Setup (runs once).</b> The program imports the Pin, PWM and time libraries, sets up the sensor's trigger and echo pins, sets both servos to 50 Hz, defines a rest and a tilt position for each servo, and moves both to rest so the platform always starts flat. Servo B's values are mirrored because it faces servo A.</p>
+        <p><b>Main loop (runs forever):</b></p>
+        <ol>
+          <li>Send a 10-microsecond pulse from the trigger pin, which emits a sound wave.</li>
+          <li>Time how long the echo pin stays high, from when the wave leaves to when it returns.</li>
+          <li>Convert that time to centimeters using the speed of sound (343 m/s), and print it for testing.</li>
+          <li><b>Less than 14 cm:</b> Team C's ball is there, so tilt both servos and release our ball.</li>
+          <li><b>More than 15 cm:</b> nothing is there, so return both servos to rest.</li>
+          <li><b>Between 14 and 15 cm:</b> do nothing. This gap stops the servos jittering at the boundary.</li>
+          <li>Wait 300 ms to give the servos time to move, then measure again.</li>
+        </ol>
+      </div>
+      <figure style="margin-top:44px"><img src="img/11.jpg" alt="Pseudocode flowchart of the tilt mechanism program"><figcaption>Pseudocode flowchart of the tilt mechanism program.</figcaption></figure>
+    </div>
+
+    <details class="code" id="code"><summary>View the MicroPython code <button type="button" id="copy">Copy</button></summary>
+<pre id="src"><span class="c"># Team D tilt mechanism, Raspberry Pi Pico (MicroPython)</span>
+from machine import Pin, PWM   <span class="c"># Pin controls GPIO pins, PWM controls the servos</span>
+import utime                   <span class="c"># microsecond timing for the ultrasonic sensor</span>
+
+trigger_pin = 14   <span class="c"># ultrasonic trigger on pin 14</span>
+echo_pin = 15      <span class="c"># ultrasonic echo on pin 15</span>
+servoA_pin = 2     <span class="c"># servo A on pin 2</span>
+servoB_pin = 3     <span class="c"># servo B on pin 3</span>
+
+trigger = Pin(trigger_pin, Pin.OUT)   <span class="c"># trigger is an output</span>
+echo = Pin(echo_pin, Pin.IN)          <span class="c"># echo is an input</span>
+
+servoA = PWM(Pin(servoA_pin))
+servoB = PWM(Pin(servoB_pin))
+
+frequency = 50          <span class="c"># servos use a PWM frequency of 50 Hz</span>
+servoA.freq(frequency)
+servoB.freq(frequency)
+
+<span class="c"># PWM duty values (servo B is mirrored because it faces servo A)</span>
+servoA_rest = 1856   <span class="c"># about 6 degrees</span>
+servoA_tilt = 2912   <span class="c"># about 35 degrees</span>
+servoB_rest = 7973   <span class="c"># mirror of servo A</span>
+servoB_tilt = 6918   <span class="c"># mirror of servo A</span>
+
+servoA.duty_u16(servoA_rest)   <span class="c"># start both servos at rest</span>
+servoB.duty_u16(servoB_rest)
+
+while True:
+    trigger.low()
+    utime.sleep_us(2)
+    trigger.high()         <span class="c"># send the ultrasonic pulse</span>
+    utime.sleep_us(10)
+    trigger.low()
+
+    while echo.value() == 0:          <span class="c"># wait for the echo to start</span>
+        signaloff = utime.ticks_us()
+    while echo.value() == 1:          <span class="c"># wait for the echo to end</span>
+        signalon = utime.ticks_us()
+
+    timepassed = signalon - signaloff
+    distance = (timepassed * 343) // 20000     <span class="c"># whole centimeters</span>
+    print("Distance:", distance, "cm")
+
+    if distance &lt; 14:                 <span class="c"># ball detected: tilt</span>
+        servoA.duty_u16(servoA_tilt)
+        servoB.duty_u16(servoB_tilt)
+    elif distance &gt; 15:               <span class="c"># nothing there: rest</span>
+        servoA.duty_u16(servoA_rest)
+        servoB.duty_u16(servoB_rest)
+
+    utime.sleep_ms(300)               <span class="c"># wait before measuring again</span></pre>
+    </details>
+
+    <h2>Technical drawings</h2>
+    <figure><img src="img/14.jpg" alt="Final AutoCAD layout labeling tilt mechanism, pulley mechanism, crane box and card ramp"><figcaption>Final design, Demonstrate Expo (1:4 scale, 12/06/26): tilt mechanism, pulley mechanism, crane box and card ramp, with the 22.75 in tower, 20 in crane box and 9.15 in pulley gap dimensioned.</figcaption></figure>
+    <div class="grid cad">
+      <figure><img src="img/13.jpg" alt="Dry run AutoCAD layout"><figcaption>Deliver Dry Run (1:3, 11/23/26): elevator tilt mechanism, exit slot, crane box, switchback ramp.</figcaption></figure>
+      <figure><img src="img/12.jpg" alt="Prototype 1 AutoCAD layout"><figcaption>Functional Prototype 1 (1:4, 11/6/26).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- EXPO -->
+<style>
+.runs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.run{border-radius:14px;padding:16px;background:var(--soft)}.run b{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:20px;display:block}
+.run em{font-style:normal;font-size:13px;font-weight:700;color:var(--deep)}
+.run.ok{background:var(--mint)}.run.ok em{color:light-dark(#1d7a48,#7fe0a8)}
+</style>
+<section class="view" id="v-expo">
+  <div class="band"><div class="wrap"><h1>Expo &amp; Reflection</h1><p>First Year Engineering Expo · December 2026</p></div></div>
+  <div class="wrap">
+    <div class="grid" style="margin-top:30px">
+      <figure style="margin:0"><video src="vid/class-machine.mp4" poster="vid/class-machine.jpg" controls playsinline preload="metadata" style="width:100%;max-height:70vh;border-radius:14px;background:#000;display:block"></video><figcaption>The full Playroom class machine running at the Expo.</figcaption></figure>
+      <figure style="margin:0"><video src="vid/stage-run.mp4" poster="vid/stage-run.jpg" controls playsinline preload="metadata" style="width:100%;border-radius:14px;background:#000;display:block"></video><figcaption>Our final, successful run: Run 4, start to finish with no help.</figcaption></figure>
+    </div>
+    <figure><img src="img/01.jpg" alt="Team D's stage at the Expo between Team C and Team E"><figcaption>Our stage at the Expo, between Team C (left) and Team E (right).</figcaption></figure>
+    <h2>Four runs at the Expo</h2>
+    <p>The class machine ran four times. Each run taught us something, and on the last one our stage ran start to finish without help.</p>
+    <div class="runs">
+      <div class="run"><b>Run 1</b><em>1 nudge</em><p>Our table was tilted, which stopped the card ramp from working.</p></div>
+      <div class="run"><b>Run 2</b><em>1 nudge</em><p>Fixing the table knocked the spiral out of place, and the ball stopped halfway down.</p></div>
+      <div class="run"><b>Run 3</b><em>Triggered by hand</em><p>Team C's ball didn't roll fully into our opening, so the sensor never saw it.</p></div>
+      <div class="run ok"><b>Run 4</b><em>Full run, no help</em><p>We lined up Team C's last step with our sensor and re-checked every ramp. Everything worked.</p></div>
+    </div>
+    <p style="margin-top:14px">Runs 1 and 3 were caused by things outside our control. Run 2 could have been prevented by securing the spiral more firmly and re-testing before the run.</p>
+    <div class="two">
+      <div>
+        <h2>What we learned</h2>
+        <ul>
+          <li><b>Testing is most of the work.</b> Making the design work every time took far more testing and small adjustments than building it.</li>
+          <li><b>Our hardest problems</b> were calibrating the sensor distance and getting the card on the crane box to drop the ball cleanly. Both took several rounds of iteration.</li>
+          <li><b>Hand-offs matter as much as your own stage.</b> One of our four runs failed at the connection with Team C.</li>
+          <li><b>Secure everything.</b> Anything that can be bumped will get bumped.</li>
+          <li><b>Simpler can be better.</b> Dropping the working claw and the second sensor for mechanical solutions made our stage more reliable.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What we'd do differently</h2>
+        <p>With more time, we would build a sturdier frame for the pulley to make the whole stage more stable, and fasten the spiral ramp so it can't shift between runs.</p>
+        <h2>Bonus points we went for</h2>
+        <div class="card" style="margin-bottom:12px"><b>Most on-theme</b>A pink claw machine full of toys, with playing-card ramps and a toy holding up the spiral.</div>
+        <div class="card"><b>507 Mechanical Movements</b>Our pulley turns the cup's fall into a pull on the release card.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px;margin-top:30px}
+.member{background:var(--soft);border-radius:16px;padding:22px}.av{width:64px;height:64px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font:600 22px Fredoka,system-ui,sans-serif;margin-bottom:14px}
+.member h3{margin:0}.member p{color:var(--mut);margin:4px 0 10px}
+.skills{border-top:1px dashed var(--pink);padding-top:10px;font-size:15px}.skills b{color:var(--deep)}
+footer{background:var(--pink);color:#fff;padding:28px 0;font-size:15px}footer a{color:#fff}
+</style>
+<section class="view" id="v-team">
+  <div class="band"><div class="wrap"><h1>Meet Team D</h1><p>Four people, four steps, one claw machine.</p></div></div>
+  <div class="wrap">
+    <div class="team">
+      <div class="member"><div class="av">AS</div><h3>Ayaan Siddiqui</h3><p>Tilt mechanism, electronics and code, AutoCAD drawings</p><div class="skills"><b>Skills learned:</b> Turning rough ideas into scaled AutoCAD files that actually fit the laser cutter bed, plus debugging servo code and sensor distances until they stopped jittering.</div></div>
+      <div class="member"><div class="av">MT</div><h3>Moon To</h3><p>Crane box construction and decoration</p><div class="skills"><b>Skills learned:</b> Resizing and rebuilding prototypes when the first version didn't work, and splitting up build tasks so we could finish on time.</div></div>
+      <div class="member"><div class="av">MQ</div><h3>Marianna Quintero Zuniga</h3><p>Card spiral and card ramp, construction</p><div class="skills"><b>Skills learned:</b> Testing and tweaking finicky materials like playing cards until the ball rolled smoothly every time, and working closely with the team to connect our steps.</div></div>
+      <div class="member"><div class="av">KG</div><h3>Konstantinos Giannoulis</h3><p>Stage setup and integration, card spiral and card ramp, project website</p><div class="skills"><b>Skills learned:</b> Narrowing down big brainstorming ideas into simple mechanisms that actually work, coordinating with neighboring teams so our hand-offs lined up at the Expo, and organizing our photos, code and design logs into a clean project website.</div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Team D · Rube Goldberg Machine Project · Cornerstone of Engineering, Northeastern University · Fall 2026</div></footer>
+
+<script>
+{
+  const views=['home','machine','process','technical','expo','team'];
+  const show=()=>{
+    const h=location.hash.slice(1), v=views.includes(h)?h:'home';
+    for(const id of views) document.getElementById('v-'+id).classList.toggle('on',id===v);
+    for(const a of document.querySelectorAll('#nav a')) a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);
+    window.scrollTo(0,0);
+  };
+  addEventListener('hashchange',show); show();
+  for(const a of document.querySelectorAll('[data-jump]')) a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView({behavior:'smooth'})});
+  const btn=document.getElementById('copy');
+  btn.addEventListener('click',async e=>{
+    e.preventDefault(); e.stopPropagation();
+    try{await navigator.clipboard.writeText(document.getElementById('src').textContent);btn.textContent='Copied'}catch{btn.textContent='Select and copy'}
+    setTimeout(()=>btn.textContent='Copy',1800);
+  });
+}
+</script>
+</body></html>
